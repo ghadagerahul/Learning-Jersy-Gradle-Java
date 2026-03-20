@@ -23,7 +23,7 @@ This is a sample Jersey RESTful project configured in a Gradle-style structure. 
 From the project root:
 
 ```bash
-cd "/home/rahul.ghadage@sarvatra.in/myfiles/WorkSpaces/Jersy-Gradle-Project/new folder/Learning-Jersy-Gradle-Java/GradleIdeProject"
+cd "/home/....../Learning-Jersy-Gradle-Java/GradleIdeProject"
 gradle build
 ```
 
