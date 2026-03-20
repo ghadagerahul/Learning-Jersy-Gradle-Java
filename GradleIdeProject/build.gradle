@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+apply plugin:'war'
+
+repositories {
+    mavenCentral()
+}
+
+// jersy added
+ext {
+    jerseyVersion = '3.1.5'
+}
+
+dependencies {
+    // Jersey core
+    implementation "org.glassfish.jersey.core:jersey-server:$jerseyVersion"
+    implementation "org.glassfish.jersey.containers:jersey-container-servlet:$jerseyVersion"
+    implementation "org.glassfish.jersey.inject:jersey-hk2:$jerseyVersion"
+
+    // JSON support (optional but recommended)
+    implementation "org.glassfish.jersey.media:jersey-media-json-jackson:$jerseyVersion"
+
+    // Servlet API (IMPORTANT: provided by Tomcat)
+    providedCompile "jakarta.servlet:jakarta.servlet-api:6.0.0"
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
